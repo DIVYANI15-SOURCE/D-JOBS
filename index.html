@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D-Jobs - Job Portal & Prep Toolkit</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">D-<span>JOBS</span></a>
+            <ul class="nav-links">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#jobs">Jobs</a></li>
+                <li><a href="#study-materials">Study Materials</a></li>
+                <li><a href="#dsa-sheet">DSA Sheet</a></li>
+                <li><a href="#companies">Companies</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle Theme"><i class="fas fa-sun"></i></button>
+                <button class="btn btn-outline">Login</button>
+                <button class="btn btn-primary">Sign Up</button>
+            </div>
+        </div>
+    </nav>
+
+    <header id="home" class="hero">
+        <div class="hero-content">
+            <h1>Launch Your Dream <span class="gradient-text">Tech Career</span></h1>
+            <p>Your all-in-one platform for job hunting, DSA preparation, aptitude tests, and interview guides.</p>
+            <div class="hero-buttons">
+                <a href="#jobs" class="btn btn-primary btn-large">Find Jobs</a>
+                <a href="#dsa-sheet" class="btn btn-outline btn-large">Start DSA Sheet</a>
+            </div>
+            <div class="stats">
+                <div class="stat-item"><h3>500+</h3><p>Active Jobs</p></div>
+                <div class="stat-item"><h3>150+</h3><p>DSA Problems</p></div>
+                <div class="stat-item"><h3>50+</h3><p>Company Profiles</p></div>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="glass-card mockup-card">
+                <div class="mockup-header">
+                    <div class="dots"><span></span><span></span><span></span></div>
+                </div>
+                <div class="mockup-body">
+                    <div class="mockup-line w-80"></div>
+                    <div class="mockup-line w-60"></div>
+                    <div class="mockup-box">
+                        <i class="fas fa-code" style="font-size: 3rem; color: var(--primary-color); opacity: 0.5; margin-top: 30px;"></i>
+                    </div>
+                    <div class="mockup-line w-40"></div>
+                </div>
+            </div>
+            <div class="glow-bg"></div>
+        </div>
+    </header>
+
+    <section id="jobs" class="section">
+        <div class="section-header">
+            <h2>Recent <span class="gradient-text">Job Openings</span></h2>
+            <p>Apply to the latest opportunities matching your skills.</p>
+        </div>
+        <div class="job-filters">
+            <input type="text" placeholder="Search by role or company..." id="jobSearch">
+            <select id="jobType">
+                <option value="all">All Types</option>
+                <option value="full-time">Full Time</option>
+                <option value="internship">Internship</option>
+            </select>
+            <button class="btn btn-primary" onclick="filterJobs()"><i class="fas fa-search"></i> Search</button>
+        </div>
+        <div class="job-grid" id="jobGrid"></div>
+        <div class="view-all-container" style="margin-top: 2rem;">
+            <button class="btn btn-outline">View All Jobs</button>
+        </div>
+    </section>
+
+    <section id="study-materials" class="section dark-bg">
+        <div class="section-header">
+            <h2>Comprehensive <span class="gradient-text">Study Materials</span></h2>
+            <p>Everything you need to crack the technical and HR rounds.</p>
+        </div>
+        <div class="materials-grid">
+            <div class="material-card">
+                <div class="icon-wrapper apt-icon"><i class="fas fa-brain"></i></div>
+                <h3>Aptitude / Quant</h3>
+                <p>Notes & practice problems on probability, time & work, and reasoning.</p>
+                <a href="#" class="card-link">Start Practicing <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="material-card">
+                <div class="icon-wrapper dsa-icon"><i class="fas fa-layer-group"></i></div>
+                <h3>Data Structures</h3>
+                <p>In-depth notes on Arrays, Trees, Graphs, DP.</p>
+                <a href="#dsa-sheet" class="card-link">Start Practicing <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="material-card">
+                <div class="icon-wrapper cs-icon"><i class="fas fa-laptop-code"></i></div>
+                <h3>Core Tech Subjects</h3>
+                <p>Notes on OS, DBMS, Computer Networks, and OOP.</p>
+                <a href="#" class="card-link">Start Practicing <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="material-card">
+                <div class="icon-wrapper hr-icon"><i class="fas fa-users"></i></div>
+                <h3>HR & Behavioral</h3>
+                <p>Common HR interview questions, STAR guides, and tips.</p>
+                <a href="#" class="card-link">Start Practicing <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <section id="dsa-sheet" class="section">
+        <div class="section-header">
+            <h2>Dedicated <span class="gradient-text">DSA Sheet</span></h2>
+            <p>Topic-wise curated problems from basics to advanced. Track your progress.</p>
+        </div>
+        <div class="dsa-dashboard">
+            <div class="progress-container">
+                <div class="progress-info">
+                    <span>Overall Progress</span>
+                    <span id="overallProgressText">0/0 Solved</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="overallProgressBar" style="width: 0%;"></div>
+                </div>
+            </div>
+            <div class="dsa-accordion" id="dsaAccordion"></div>
+        </div>
+    </section>
+
+    <section id="companies" class="section dark-bg">
+        <div class="section-header">
+            <h2>Company <span class="gradient-text">Hiring Processes</span></h2>
+            <p>Detailed insights into interview rounds and patterns for top tech companies.</p>
+        </div>
+        <div class="company-grid" id="companyGrid"></div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a href="#" class="logo">D-<span>JOBS</span></a>
+                <p>Your ultimate destination to learn, prepare, and crack dream tech jobs.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#jobs">Jobs</a></li>
+                    <li><a href="#dsa-sheet">DSA Sheet</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 D-Jobs Platform. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
